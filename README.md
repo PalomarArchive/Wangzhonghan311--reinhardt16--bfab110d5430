@@ -23,7 +23,7 @@ arises in the difference body. Along one half of its boundary, the maximizing
 equilateral polygon has fifteen successive step origins on the unit circle
 and one strictly inside.
 
-The [companion preprint](REPORT.md) explains why the total inward displacement
+The [companion preprint](https://github.com/Wangzhonghan311/reinhardt16/blob/5843daf6edfa39c8b808efa573f400c3ae302eb5/REPORT.md) explains why the total inward displacement
 of any competitive polygon, scaled to the same side length, cannot exceed
 that single displacement. A finite sign argument then forces the edge pattern.
 A projection of the closure equation determines the remaining radii and angles.
@@ -75,7 +75,6 @@ Zhonghan Wang maintains the project. Codex developed the proof from an
 exploratory polar reduction, wrote the Lean formalization and arithmetic
 checker, drafted the accompanying account, and prepared these modules for
 comparison. [formalization.yaml](formalization.yaml) records the sources,
-automation and review status. The project is distributed under
-[Apache-2.0](LICENSE).
-
-The accompanying manuscript in REPORT.md is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Apache licence applies to the code.
+automation and review status. All files in this snapshot are distributed under
+[Apache-2.0](LICENSE). The companion preprint is hosted separately and
+retains [its original license](https://github.com/Wangzhonghan311/reinhardt16/blob/5843daf6edfa39c8b808efa573f400c3ae302eb5/README.md#contributions-and-license).

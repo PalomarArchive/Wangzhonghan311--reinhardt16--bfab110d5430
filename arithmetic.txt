@@ -12,4 +12,4 @@ Ternary screen (y, Y, smallest and second smallest absolute X):
   +-00-00 27 2841 5831
 Unique normalized pair 0-000+0 -0+-+0- and shifts 8,7,23,24.
 All 65536 raw words independently checked. Exactly 32 shifts pass.
-PASS. All finite checks in REPORT.md succeeded.
+PASS. All finite checks in the companion preprint succeeded.

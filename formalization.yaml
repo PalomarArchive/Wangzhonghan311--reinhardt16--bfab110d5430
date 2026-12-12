@@ -24,12 +24,11 @@ classification:
 sources:
   - title: The maximum perimeter of a convex equilateral 16-gon of diameter at most one
     type: paper
-    location: "REPORT.md, Result and Sections 1–7"
+    location: "https://github.com/Wangzhonghan311/reinhardt16/blob/5843daf6edfa39c8b808efa573f400c3ae302eb5/REPORT.md"
     relationship: formalizes
     note: >-
-      The companion research preprint, dated 12 December 2026, presents the
-      global result and the exact arithmetic. This repository includes the
-      mathematical account with build instructions adapted to the Lean modules.
+      The Result and Sections 1–7 of the companion preprint dated 12 December
+      2026 present the global result and the exact arithmetic.
   - title: Tight bounds on the maximal perimeter of convex equilateral small polygons
     authors: [Christian Bingane, Charles Audet]
     type: paper
@@ -65,7 +64,7 @@ sources:
     note: >-
       An unpublished exploratory calculation in the same project suggested
       the polar coordinates. Its numerical data and screening decisions are
-      unnecessary for the proof. Sections 1–5 of REPORT.md give the argument
+      unnecessary for the proof. Sections 1–5 of the companion preprint give the argument
       used here.
 
 status:
@@ -124,7 +123,7 @@ fidelity:
     Equality is stated as a pointwise match after a cyclic shift, optional
     reversal, rotation and translation. The named candidate is specified by
     coordinates. Its identification with the published construction is
-    explained in Section 2 of REPORT.md. Lean uses projection variation,
+    explained in Section 2 of the companion preprint. Lean uses projection variation,
     a telescoping strip estimate and a secant inequality in the radial bound.
 
 review:
@@ -137,11 +136,11 @@ review:
 alignment:
   namespace: A16
   statements:
-    - source: "REPORT.md, Result and Sections 1–6"
+    - source: "Companion preprint, Result and Sections 1–6"
       lean: A16.reinhardt_explicit
       module: Solution
       status: proved
-    - source: "REPORT.md, Section 7, perimeter enclosure"
+    - source: "Companion preprint, Section 7, perimeter enclosure"
       lean: A16.reinhardt_perimeter_bounds
       module: Solution
       status: proved

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite checks for REPORT.md. Python 3.9+, no other files or dependencies.
+"""Finite checks for the companion preprint. Python 3.9+, no other files or dependencies.
 
 All proof arithmetic uses exact integers and rational numbers, including
 the arguments and remainders of the trigonometric estimates. No floats.
@@ -190,4 +190,4 @@ if __name__=='__main__':
     estimates(*root())
     inequalities()
     signs()
-    print('PASS. All finite checks in REPORT.md succeeded.')
+    print('PASS. All finite checks in the companion preprint succeeded.')
