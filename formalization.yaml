@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Maximum perimeter and uniqueness for convex equilateral 16-gons of diameter at most one"
+  description: >-
+    Among convex equilateral 16-gons of diameter at most one, the polygon
+    constructed by Bingane and Audet attains the maximum perimeter
+    16√(2−2c), where c is the unique root of an explicit degree-twelve
+    polynomial in (0.9808, 0.9809). The theorem gives all sixteen vertices,
+    proves strict convexity and unit diameter for this candidate, and
+    characterizes every maximizer up to translation, rotation, cyclic shift
+    and reversal. Competitors may have collinear consecutive edges and either
+    orientation. A second theorem places the maximum between two consecutive
+    multiples of 10⁻⁹⁰.
+  authors: [Zhonghan Wang]
+  responsible_maintainers: [Zhonghan Wang]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG, math.OC]
+  msc2020: ["52A40", "52A10", "52B60"]
+
+sources:
+  - title: The maximum perimeter of a convex equilateral 16-gon of diameter at most one
+    type: paper
+    location: "REPORT.md, Result and Sections 1–7"
+    relationship: formalizes
+    note: >-
+      The companion research preprint, dated 12 December 2026, presents the
+      global result and the exact arithmetic. This repository includes the
+      mathematical account with build instructions adapted to the Lean modules.
+  - title: Tight bounds on the maximal perimeter of convex equilateral small polygons
+    authors: [Christian Bingane, Charles Audet]
+    type: paper
+    id: "doi:10.1007/s00013-022-01745-x"
+    location: "https://arxiv.org/abs/2105.10618v4"
+    relationship: adapts
+    note: >-
+      Section 3 supplies the construction. This development specializes it to
+      sixteen sides and proves global optimality and uniqueness in that case.
+  - title: First Order Geometry of Equilateral Small Polygons
+    authors: [José Ayala Hoffmann, Tomás Ayala Coppola]
+    type: paper
+    id: "arXiv:2611.23066v1"
+    location: "https://arxiv.org/abs/2611.23066v1"
+    relationship: background
+    note: >-
+      Equation (5.1) gives the coordinates. Theorem 6.3 addresses strict
+      local maximality. The present proof does not assume that theorem.
+  - title: "Reinhardt's Maximum-Perimeter Polygon Problem for n=16, 32, and 64"
+    authors: [Jizhou Guo, Yitao Luo]
+    type: paper
+    id: "arXiv:2608.08001v2"
+    location: "https://arxiv.org/abs/2608.08001v2"
+    relationship: background
+    note: >-
+      The related problem without an equilateral constraint also uses
+      difference bodies and signs. Here the equal edge lengths enter
+      the radial estimates, and one radius in each half of the extremal
+      difference body is strictly below one.
+  - title: Exploratory polar reduction for the equilateral 16-gon problem
+    type: other
+    relationship: other
+    note: >-
+      An unpublished exploratory calculation in the same project suggested
+      the polar coordinates. Its numerical data and screening decisions are
+      unnecessary for the proof. Sections 1–5 of REPORT.md give the argument
+      used here.
+
+status:
+  scope: >-
+    The two statements concern exactly sixteen distinct vertices in the
+    Euclidean plane. Each directed edge supports all vertices on a common
+    weak side. The diameter is that of their filled convex hull. The result
+    concerns the equilateral case only. No external literature theorem
+    enters the proof as an axiom.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: A16.reinhardt_explicit
+      file: Reinhardt16/Statement.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: A16.reinhardt_perimeter_bounds
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex audited the exploratory computation, developed the sharp
+        radial bound, sign selection and closure argument, wrote the Lean
+        proofs and arithmetic checks, and drafted the informal account.
+    - method: agent
+      framework: OpenAI Codex
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Codex converted the proofs to the Lean module system, prepared
+        the separate Challenge and Solution modules, derived the
+        self-contained interval corollary and ran local verification.
+    - method: other
+      tool_setup: >-
+        Lean checks the proof terms, including the finite ternary sign
+        test by kernel reduction. A separate Python script checks rational
+        estimates. Its output is not an input to Lean.
+  notes: >-
+    Zhonghan Wang is the human project maintainer. Codex carried out the
+    mathematical proof development and Lean implementation described above.
+    Challenge has two deliberate statement placeholders, excluded from the
+    proof development and its sorry count.
+
+fidelity:
+  divergences: >-
+    The complex plane represents the Euclidean plane, with indices modulo 16.
+    Equality is stated as a pointwise match after a cyclic shift, optional
+    reversal, rotation and translation. The named candidate is specified by
+    coordinates. Its identification with the published construction is
+    explained in Section 2 of REPORT.md. Lean uses projection variation,
+    a telescoping strip estimate and a secant inequality in the radial bound.
+
+review:
+  status: self-assessed
+  notes: >-
+    Local checks include a Lean build, comparison of the two declarations
+    and independent kernel replay with con-ron. These checks concern the
+    formal statements. No human peer review or endorsement is claimed.
+
+alignment:
+  namespace: A16
+  statements:
+    - source: "REPORT.md, Result and Sections 1–6"
+      lean: A16.reinhardt_explicit
+      module: Solution
+      status: proved
+    - source: "REPORT.md, Section 7, perimeter enclosure"
+      lean: A16.reinhardt_perimeter_bounds
+      module: Solution
+      status: proved
